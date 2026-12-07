@@ -1,96 +1,113 @@
-# CloudTrip — Flight Booking Front-End
+# CloudTrip · 云途旅行
 
-A single-file, front-end-only flight booking experience built to look and behave like a
-mainstream Chinese OTA (Ctrip-style). Everything — markup, CSS and JavaScript — lives in
-`cloudtrip-flights.html`; there is no build step, no framework and no network dependency
-apart from one web font.
+A flight-booking interface that feels like a real OTA — built as one self-contained HTML file.
 
-## What it is
+No framework, no build step, no backend. Open the file and the whole flow works:
+search, compare, pick a fare, fill in the passenger, pay, get a ticket.
 
-A self-contained UI prototype that walks a user through the full international booking flow:
-search → flight list → flight detail → passenger details → checkout with countdown →
-ticketing confirmation → order history.
+**[Live demo](https://4kt7e8qr6sugu.doubao.link/app/app_17kf014b6mn)**
 
-Flight numbers, departure/arrival times, aircraft types and terminal information follow
-real published schedules for the two covered routes; prices are generated locally and swing
-with a Chinese New Year demand curve. **No booking is transmitted anywhere** — orders are
-written to `localStorage`, which makes the prototype safe to demo and share.
+---
 
-## Routes and dates
+## Highlights
 
-| Key | Route | Local time |
+- **One file, zero dependencies** — markup, CSS and JS stay inline in `cloudtrip-flights.html`; the only external request is a web font.
+- **Mobile-first, Ctrip-flavoured** — blue gradient search card, 21-day low-price strip, filter/sort chips, dense flight cards, sticky checkout bar.
+- **Realistic schedule data** — flight numbers, departure/arrival times, aircraft types and terminals follow published timetables.
+- **Complete funnel** — flight list → detail → passenger form → 15-minute checkout → ticketing → order history.
+- **Privacy-aware rendering** — document and phone numbers are masked everywhere they appear.
+- **Persistence without a server** — orders and the saved traveller live in `localStorage`.
+
+## Routes and travel window
+
+| Key | Route | Notes |
 | --- | --- | --- |
-| `xmn_sin` | Xiamen (XMN) → Singapore Changi (SIN) | UTC+8 |
-| `kul_xmn` | Kuala Lumpur (KUL) → Xiamen (XMN) | UTC+8 |
+| `xmn_sin` | Xiamen `XMN` → Singapore Changi `SIN` | direct + one-stop via KUL |
+| `kul_xmn` | Kuala Lumpur `KUL` → Xiamen `XMN` | direct + one-stop via CAN / HAK |
 
-Departure dates cover **2027-02-01 through 2027-02-21**, generated in code from
-`DATES`. Each route offers direct flights plus one-stop itineraries (via Kuala Lumpur and
-via Guangzhou / Haikou), with layover duration, change-of-terminal notes and total journey
-time shown on the card.
+Departure dates span **2027-02-01 → 2027-02-21**. The ⇄ button in the search card swaps the
+two routes and re-queries; every itinerary shows duration, layover length, terminal changes
+and total travel time.
 
 ## Features
 
-- **Route swap** — the ⇄ button in the search card flips the whole app between
-  `xmn_sin` and `kul_xmn`, resetting filters and re-rendering.
-- **Low-price strip** — 21-day horizontal date bar with per-day lowest fare and
-  "lowest" badges; tap a date to requery.
-- **Filters** — All / Non-stop / With stopover, plus sort by lowest price or earliest
-  departure.
-- **Flight cards** — airline badge, flight number, aircraft type, times, duration,
-  baggage and change/refund policy, remaining-seat hints, tax-inclusive price.
-- **Passenger form** — surname/given name in pinyin, optional Chinese name, document type
-  (passport or PRC ID card, with separate validation for each), document number, expiry,
-  date of birth, sex, nationality, plus contact phone and email.
-- **Saved traveller** — the settings page stores a profile under `ct_profile`; the booking
-  page shows it as a one-tap "常用乘机人" card.
-- **Checkout** — 15-minute countdown, fare breakdown (base fare, taxes, total), and a
-  simulated payment step.
-- **Ticketing page** — success banner, order number (`CT` + date + 4 digits), per-airline
-  e-ticket number, 25×25 check-in QR code, masked passenger details, and an
-  **exit/departure notice** card (document validity, visa-free stay limits, arrival-card
-  requirements, customs rules) placed directly under the success banner.
-- **Order history** — orders persist in `ct_orders`; open any order to review it, and use
-  the discreet **删除此订单** link at the very bottom of the detail page to remove it
-  (confirmation dialog, then back to the list).
-- **PII masking** — passports render as `E******8`, ID cards as `350***********1234`,
-  phone numbers as `138****8000`, both on screen and in stored orders.
+| Area | What it does |
+| --- | --- |
+| Search | Route swap, date picker, passenger count, cabin |
+| Low-price strip | 21-day horizontal calendar with per-day lowest fare and "lowest" badges |
+| Filters | All / non-stop / with stopover · sort by price or departure time |
+| Flight cards | Airline badge, flight no., aircraft type, times, baggage, change/refund rules, seats left, tax-inclusive total |
+| Passenger form | Pinyin surname/given name, Chinese name, passport **or** PRC ID card with separate validation, expiry, date of birth, sex, nationality, phone, email |
+| Saved traveller | Stored profile appears as a one-tap "常用乘机人" card on the booking page |
+| Checkout | 15-minute countdown, fare breakdown, payment step |
+| Ticketing | Order number, per-airline e-ticket number, 25×25 check-in QR, **departure notice** card (document validity, visa-free limits, arrival card, customs) |
+| Orders | History list; open any order and remove it from the discreet link at the bottom of the detail page |
+| Settings | Save the traveller profile used for autofill |
+| Masking | `E******8` for passports, `350***********1234` for ID cards, `138****8000` for phones |
 
-## Running it
+### Departure notice
 
-Just open the file:
+Each route carries its own advisory block, rendered both as a thin banner under the search
+card and as a full notice card on the detail and ticketing pages — covering the 3-hour
+check-in cutoff, 6-month passport validity, the 30-day visa-free arrangement, the arrival
+card that must be filed within 3 days before landing, and customs restrictions. Stopover
+itineraries get an extra layover reminder.
 
-```
-file:///C:/Users/Administrator/Doubao/chats/2026-12-06/new-chat-5/cloudtrip-flights.html
+## Getting started
+
+```bash
+git clone https://github.com/<your-username>/cloudtrip-flights.git
+cd cloudtrip-flights
 ```
 
-To reach it from a phone on the same network:
+Then either open `cloudtrip-flights.html` directly in a browser, or serve it:
 
-```powershell
-python -m http.server 6688 --bind 0.0.0.0 --directory "C:\Users\Administrator\Doubao\chats\2026-12-06\new-chat-5"
+```bash
+python3 -m http.server 8000
+# → http://localhost:8000/cloudtrip-flights.html
 ```
 
-Then browse to `http://<your-lan-ip>:6688/cloudtrip-flights.html`.
+To publish on GitHub Pages, rename the file to `index.html`, push, and enable Pages on the
+default branch.
 
-## Structure
+## Project structure
 
 ```
 cloudtrip-flights.html
-├── <style>        ~200 lines of scoped CSS (mobile-first, max-width 500px canvas)
-├── data layer     CITY, AIRLINE, DATES, FLIGHTS, ROUTE_META, TIPS
-├── helpers        hash(), priceOf(), seatsOf(), maskCert(), qrcode(), logos
-├── views          renderHome / renderDetail / renderBook / renderPay
-│                  renderOrder / renderOrders / renderSettings
-└── controller     bind() (event delegation) + submitBook() / finish() / askDelete()
+├── <style>        scoped CSS, mobile-first, 500px canvas
+├── data           CITY · AIRLINE · DATES · FLIGHTS · ROUTE_META · TIPS
+├── helpers        hash() · priceOf() · seatsOf() · maskCert() · qrcode() · logo()
+├── views          renderHome · renderDetail · renderBook · renderPay
+│                  renderOrder · renderOrders · renderSettings
+└── controller     bind() event delegation · submitBook() · finish() · askDelete()
 ```
 
-State lives in a single `S` object and is re-rendered wholesale on every transition; there
-is no virtual DOM and no routing — the view name plus a small payload is the whole router.
+State is a single `S` object re-rendered wholesale on each transition — no virtual DOM, no
+router. The view name plus a small payload *is* the router.
 
-## Notes
+## How the data works
 
-- The brand "云途旅行 / CloudTrip" is fictional, and no real airline or OTA logo is used;
-  airline badges are drawn from two-letter codes so the page never impersonates a real
-  carrier.
-- Prices are deterministic per route + date (seeded hash with ±5% jitter), so a given date
-  always shows the same fare.
-- `localStorage` keys: `ct_orders` (order array), `ct_profile` (saved traveller).
+- **Schedules** — hand-entered from public timetables; `FLIGHTS` groups itineraries by route,
+  each leg carrying flight no., aircraft, times and terminal.
+- **Prices** — `priceOf()` applies a Chinese New Year demand curve to a base fare
+  (2/3–2/4 ×1.33, 2/5–2/7 ×1.46, 2/8–2/9 ×1.30, 2/10–2/13 ×1.18, 2/1–2/2 ×1.12,
+  2/14–2/16 ×1.05, otherwise ×0.96) plus a ±5 % jitter from a seeded hash of route + date,
+  so a given date always shows the same fare.
+- **Scarcity** — `seatsOf()` derives a stable "only 2 / 3 / 4 seats left" hint the same way.
+- **Identifiers** — order numbers are `CT` + date + 4 digits; e-ticket numbers prefix a
+  10-digit sequence with the airline's ticketing code (MF 731, SQ 618, MH 232, AK 807,
+  OD 816, CZ 784, SC 324, HU 880).
+- **QR code** — `qrcode()` draws a deterministic 25×25 matrix; it is decorative, not scannable.
+- **Storage keys** — `ct_orders` (array of orders), `ct_profile` (saved traveller).
+
+## Disclaimer
+
+This is a **front-end UI demo**. No request ever leaves the browser: nothing is booked, no
+payment is processed, and orders exist only in `localStorage`. The "云途旅行 / CloudTrip"
+brand is fictional, and airline badges are rendered from IATA codes rather than real logos,
+so the page never impersonates an airline or a travel agency. Schedule and policy details
+are indicative — always confirm with the carrier and official immigration sources.
+
+## License
+
+MIT
