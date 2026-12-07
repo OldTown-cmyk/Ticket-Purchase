@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b74e5">
+<title>机票预订 · 国际机票</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#eef1f6;color:#111;font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#f4f6f9;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(15,23,42,.08)}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit;padding:0}
+input,select{font-family:inherit;font-size:16px;color:#111;background:none;border:0;outline:0;width:100%}
+::-webkit-scrollbar{display:none}
+:root{--blue:#0b74e5;--blue2:#4aa8ff;--orange:#ff6a00;--ink:#111;--sub:#8b95a5;--line:#edf0f5;--bg:#f4f6f9;--ok:#00a870}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;height:50px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.topbar .ttl{font-size:17px;font-weight:600;letter-spacing:.5px}
+.topbar .sp{flex:1}
+.topbar .ico{width:34px;height:34px;display:grid;place-items:center;color:#4b5563}
+.topbar .ico svg{width:20px;height:20px}
+.topbar .lnk{font-size:13px;color:#4b5563}
+.backb{display:flex;align-items:center;gap:4px;color:#111;font-size:14px}
+.backb svg{width:20px;height:20px}
+
+/* ---------- 搜索区 ---------- */
+.hero{background:linear-gradient(168deg,#0b74e5 0%,#2e93f7 55%,#57b0ff 100%);padding:14px 12px 16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-80px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.scard{background:#fff;border-radius:14px;padding:14px 14px 12px;box-shadow:0 8px 22px rgba(9,52,110,.16);position:relative;z-index:2}
+.cities{display:flex;align-items:center;gap:8px}
+.city{flex:1;min-width:0}
+.city small{font-size:11px;color:#9aa4b2}
+.city b{display:block;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:.5px}
+.city b em{font-style:normal;font-size:11px;color:#a0a9b8;font-weight:400;margin-left:5px}
+.city.r{text-align:right}
+.swap{width:30px;height:30px;border-radius:50%;background:#f2f6fc;color:var(--blue);display:grid;place-items:center;flex:none}
+.swap svg{width:16px;height:16px}
+.sline{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid #f0f3f8}
+.scell{flex:1;display:flex;align-items:center;gap:7px;font-size:13px;color:#374151;min-width:0}
+.scell svg{width:16px;height:16px;color:#9aa4b2;flex:none}
+.scell b{font-weight:600;white-space:nowrap}
+.scell em{font-style:normal;color:#9aa4b2;font-size:12px}
+.sbtn{margin-top:14px;width:100%;height:44px;border-radius:10px;background:linear-gradient(90deg,#0b74e5,#2e93f7);color:#fff;font-size:16px;font-weight:600;letter-spacing:2px;box-shadow:0 5px 14px rgba(11,116,229,.28)}
+
+/* ---------- 出境提示条 ---------- */
+.etip{display:flex;gap:7px;align-items:flex-start;margin:10px 12px 0;background:#fff7ed;border:1px solid #ffe0bd;border-radius:10px;padding:9px 11px;font-size:11.5px;color:#a2691a;line-height:1.55}
+.etip svg{width:14px;height:14px;flex:none;margin-top:1px;color:#ff8a00}
+.etip b{color:#e8590c;font-weight:600}
+.tlist .tp2{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid #f6f8fb;font-size:12.5px;line-height:1.65}
+.tlist .tp2:last-child{border-bottom:0;padding-bottom:2px}
+.tlist .tp2 b{flex:none;width:76px;color:#374151;font-weight:600;font-size:12px}
+.tlist .tp2 span{flex:1;color:#6b7280}
+
+/* ---------- 低价日历 ---------- */
+.calwrap{margin:10px 12px 0;background:#fff;border-radius:12px;padding:10px 0 8px}
+.calhd{display:flex;justify-content:space-between;align-items:center;padding:0 12px 8px;font-size:12px;color:#9aa4b2}
+.calhd b{font-size:13px;color:#111;font-weight:600}
+.cal{display:flex;gap:5px;overflow-x:auto;padding:0 10px}
+.dc{flex:none;width:58px;text-align:center;padding:6px 0 7px;border-radius:9px;border:1px solid transparent}
+.dc span{display:block;font-size:11px;color:#9aa4b2;line-height:1.3}
+.dc b{display:block;font-size:15px;font-weight:700;margin:1px 0;font-variant-numeric:tabular-nums}
+.dc em{display:block;font-style:normal;font-size:10px;color:#ff6a00;font-weight:600}
+.dc.on{background:#eaf3ff;border-color:#bfd9fb}
+.dc.on b{color:var(--blue)}
+.dc.fest span{color:#ff6a00;font-weight:600}
+
+/* ---------- 筛选 ---------- */
+.fbar{display:flex;gap:18px;padding:14px 14px 4px;background:#fff;margin:10px 12px 0;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.fb{font-size:13.5px;color:#4b5563;padding-bottom:9px;position:relative;display:flex;align-items:center;gap:3px}
+.fb.on{color:var(--blue);font-weight:600}
+.fb.on:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:22px;height:2.5px;border-radius:2px;background:var(--blue)}
+.sql{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#fff;margin:0 12px;font-size:12px;color:#9aa4b2}
+.sql b{color:#111;font-size:12px;font-weight:500}
+
+/* ---------- 航班卡 ---------- */
+.list{padding:0 12px 20px;background:#fff;margin:0 12px;border-radius:0 0 12px 12px}
+.fc{border-bottom:1px solid #f4f6fa;padding:13px 2px 12px}
+.fc:last-child{border-bottom:0}
+.fch{display:flex;align-items:center;gap:6px;font-size:12px;color:#6b7280;overflow:hidden;white-space:nowrap}
+.lg{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-size:8.5px;font-weight:800;font-style:normal;flex:none}
+.fch .nm{color:#374151;font-weight:500}
+.fch .no{color:#9aa4b2}
+.fch .badge{margin-left:auto;font-size:10px;padding:2px 5px;border-radius:4px;background:#f2f6fc;color:#6b7280;flex:none}
+.fch .badge.o{background:#fff2e8;color:#ff6a00}
+.fbody{display:flex;align-items:flex-start;gap:6px;margin-top:10px}
+.tt{width:80px;flex:none}
+.tt b{display:block;font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.tt b sup{font-size:10px;font-weight:500;color:#ff6a00;vertical-align:super;letter-spacing:0}
+.tt i{display:block;font-size:11px;color:#9aa4b2;font-style:normal;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt.r{text-align:right}
+.mm{flex:1;text-align:center;padding-top:3px;min-width:0}
+.mm span{font-size:11px;color:#9aa4b2}
+.mm .ln{position:relative;height:1px;background:#e6ebf3;margin:6px 0}
+.mm .ln:before,.mm .ln:after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:#cfd8e6}
+.mm .ln:before{left:0}.mm .ln:after{right:0}
+.mm em{font-style:normal;font-size:11px;color:var(--blue)}
+.fbot{display:flex;align-items:flex-end;margin-top:10px;gap:8px}
+.fbot .tags{flex:1;font-size:11px;color:#9aa4b2;line-height:1.5}
+.fbot .tags span{display:block}
+.fbot .tags b{color:#6b7280;font-weight:400}
+.pbox{text-align:right;flex:none}
+.pbox .p{font-size:20px;font-weight:700;color:#ff6a00;line-height:1;font-variant-numeric:tabular-nums}
+.pbox .p u{text-decoration:none;font-size:12px;margin-right:1px}
+.pbox .p s{text-decoration:none;font-size:10px;color:#9aa4b2;font-weight:400;margin-left:2px}
+.pbox .tx{font-size:10px;color:#aab3c1;margin-top:3px}
+.buy{height:32px;padding:0 15px;border-radius:6px;background:linear-gradient(90deg,#0b74e5,#2e93f7);color:#fff;font-size:13px;font-weight:600;margin-left:8px;flex:none}
+
+/* ---------- 通用页面 ---------- */
+.ph{background:#fff;padding:12px 14px 14px;border-bottom:1px solid var(--line)}
+.ph h2{margin:8px 0 3px;font-size:18px;font-weight:600}
+.ph p{margin:0;font-size:12px;color:#9aa4b2}
+.pb{padding:12px 12px 96px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 10px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.card h3:before{content:"";width:3px;height:13px;border-radius:2px;background:var(--blue)}
+.card h3 small{margin-left:auto;font-size:11.5px;color:#9aa4b2;font-weight:400}
+
+/* 时间轴 */
+.tl{position:relative;padding-left:20px}
+.tl:before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:1.5px;background:#dbe6f5}
+.ti{position:relative;padding-bottom:14px}
+.ti:last-child{padding-bottom:0}
+.ti:before{content:"";position:absolute;left:-20px;top:6px;width:7px;height:7px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.ti.end:before{background:var(--blue)}
+.tr{display:flex;align-items:baseline;gap:7px}
+.tr b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.tr span{font-size:13px;color:#374151;font-weight:500}
+.tr em{font-style:normal;font-size:11px;color:#9aa4b2;margin-left:auto}
+.ts{font-size:11.5px;color:#9aa4b2;margin-top:2px}
+.wait{margin:2px 0 12px;font-size:11.5px;color:#a2691a;background:#fff8ec;border-radius:7px;padding:7px 9px;line-height:1.5}
+.pinfo{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#9aa4b2;margin-top:4px}
+
+/* 表单 */
+.field{display:flex;align-items:center;min-height:48px;border-bottom:1px solid #f3f5f9;gap:10px}
+.field:last-child{border-bottom:0}
+.field label{width:82px;flex:none;font-size:13px;color:#4b5563}
+.field input,.field select{flex:1;min-width:0;padding:11px 0;background:none}
+.field input::placeholder{color:#c4ccd8}
+.field .unit{font-size:12px;color:#9aa4b2;flex:none}
+.field input[type=date]{min-height:44px}
+.onecol .field label{width:82px}
+.hint{font-size:11px;color:#9aa4b2;line-height:1.65;margin-top:8px}
+.pick{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f3f5f9}
+.pick:last-child{border-bottom:0}
+.pick .av{width:34px;height:34px;border-radius:50%;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.pick .inf{flex:1;min-width:0}
+.pick .inf b{display:block;font-size:13.5px;font-weight:600}
+.pick .inf span{display:block;font-size:11.5px;color:#9aa4b2;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .use{font-size:12px;color:var(--blue);border:1px solid #bfd9fb;border-radius:14px;padding:4px 11px;flex:none}
+.agree{display:flex;gap:7px;font-size:11.5px;color:#8b95a5;line-height:1.6;padding:2px 4px 0}
+.agree .bx{width:15px;height:15px;border-radius:3px;border:1px solid #c8d1de;flex:none;margin-top:2px;display:grid;place-items:center}
+.agree .bx.on{background:var(--blue);border-color:var(--blue)}
+.agree .bx.on:after{content:"";width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg);margin-top:-1px}
+
+/* 底部条 */
+.bottom{position:sticky;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(6px);border-top:1px solid #eef1f6;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:20}
+.bottom .amt{flex:1;min-width:0}
+.bottom .amt b{font-size:21px;font-weight:700;color:#ff6a00;font-variant-numeric:tabular-nums}
+.bottom .amt b u{text-decoration:none;font-size:12px}
+.bottom .amt span{display:block;font-size:11px;color:#9aa4b2}
+.bottom .btn{height:44px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#ff8a00,#ff5a00);color:#fff;font-size:15px;font-weight:600;flex:none;box-shadow:0 4px 12px rgba(255,106,0,.24)}
+
+/* 费用 */
+.fee{display:flex;justify-content:space-between;font-size:13px;color:#4b5563;padding:6px 0}
+.fee b{color:#111;font-weight:500;font-variant-numeric:tabular-nums}
+.fee.total{border-top:1px dashed #eef1f6;margin-top:6px;padding-top:10px}
+.fee.total b{color:#ff6a00;font-size:18px;font-weight:700}
+
+/* 支付 */
+.cd{background:#fff8ec;border-radius:8px;padding:9px 12px;font-size:12.5px;color:#a2691a;margin-bottom:10px}
+.cd b{color:#ff5a00;font-size:14px;font-variant-numeric:tabular-nums}
+.pm{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #f3f5f9;font-size:14px}
+.pm:last-child{border-bottom:0}
+.pm .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:none}
+.pm .ic.wx{background:#09bb07}.pm .ic.ali{background:#1677ff}.pm .ic.up{background:#e2231a}
+.pm .tx{flex:1}
+.pm .tx span{display:block;font-size:11px;color:#9aa4b2}
+.pm .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid #d6dde8;flex:none;display:grid;place-items:center}
+.pm.on .rd{border-color:var(--blue);background:var(--blue)}
+.pm.on .rd:after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+
+/* 成功 & 订单 */
+.succ{text-align:center;padding:18px 0 14px}
+.succ .ok{width:54px;height:54px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.succ .ok svg{width:28px;height:28px;color:#fff}
+.succ h2{margin:0;font-size:18px;font-weight:700}
+.succ p{margin:4px 0 0;font-size:12px;color:#9aa4b2}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:7px 0;color:#6b7280}
+.kv b{color:#111;font-weight:500;text-align:right;word-break:break-all}
+.kv b.g{color:var(--ok)}
+.etk{font-size:13px;letter-spacing:.5px;color:var(--blue);font-weight:600}
+.qrwrap{display:flex;align-items:center;gap:13px;padding:12px;background:#fafbfe;border-radius:10px;margin-top:10px}
+.qr{display:grid;width:92px;height:92px;background:#fff;padding:4px;border-radius:6px;flex:none}
+.qr div{background:#fff}.qr div.c{background:#111}
+.qr .tx,.qrwrap .tx{font-size:11px;color:#9aa4b2;line-height:1.7}
+.qr .tx b,.qrwrap .tx b{display:block;font-size:12.5px;color:#111;margin-bottom:2px;font-weight:600}
+.ocard{background:#fff;border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.ocard .oh{display:flex;justify-content:space-between;font-size:11.5px;color:#9aa4b2;padding-bottom:9px;border-bottom:1px solid #f3f5f9}
+.ocard .oh b{color:var(--ok);font-weight:500}
+.ocard .ob{display:flex;align-items:center;gap:10px;padding-top:10px}
+.ocard .ob .r{flex:1;min-width:0}
+.ocard .ob .r b{font-size:15px;font-weight:600;display:block}
+.ocard .ob .r span{font-size:11.5px;color:#9aa4b2;display:block;margin-top:2px}
+.ocard .ob .p{font-size:17px;font-weight:700;color:#ff6a00}
+.delwrap{text-align:center;padding:18px 0 6px}
+.dellink{font-size:12px;color:#aab3c1;padding:6px 12px;letter-spacing:.3px}
+.dellink:active{color:#ff5a00}
+.mask{position:fixed;inset:0;background:rgba(17,17,17,.45);display:grid;place-items:center;z-index:95;padding:24px}
+.dlg{width:100%;max-width:300px;background:#fff;border-radius:14px;padding:20px 18px 0;text-align:center;overflow:hidden}
+.dlg h4{margin:0 0 8px;font-size:16px;font-weight:600}
+.dlg p{margin:0 0 18px;font-size:12.5px;color:#8b95a5;line-height:1.65}
+.dlg .acts{display:flex;border-top:1px solid #f0f3f8;margin:0 -18px}
+.dlg .acts button{flex:1;height:47px;font-size:15px;color:#4b5563}
+.dlg .acts button+button{border-left:1px solid #f0f3f8;color:#ff5a00;font-weight:600}
+.empty{text-align:center;padding:60px 0;color:#9aa4b2;font-size:13px}
+.empty svg{width:46px;height:46px;color:#d7dfe9;margin-bottom:8px}
+.notice{background:#fff8ec;color:#a2691a;font-size:11.5px;border-radius:8px;padding:9px 11px;line-height:1.6;margin-top:10px}
+.foot{text-align:center;font-size:11px;color:#aab3c1;padding:14px 0 4px;line-height:1.8}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(17,17,17,.86);color:#fff;font-size:13px;padding:10px 16px;border-radius:8px;z-index:99;opacity:0;transition:.22s;pointer-events:none;max-width:74%;text-align:center}
+.toast.on{opacity:1}
+.big{font-size:28px;font-weight:700;color:#ff6a00;letter-spacing:-.5px}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================= 基础数据 ================= */
+const CITY = {
+  XMN:{city:'厦门', airport:'厦门高崎国际机场', short:'高崎', term:'T3'},
+  SIN:{city:'新加坡', airport:'新加坡樟宜机场', short:'樟宜', term:'T1'},
+  KUL:{city:'吉隆坡', airport:'吉隆坡国际机场', short:'', term:'T1'},
+  CAN:{city:'广州', airport:'白云国际机场', short:'白云', term:'T2'},
+  HAK:{city:'海口', airport:'美兰国际机场', short:'美兰', term:'T2'}
+};
+const AIRLINE = {
+  MF:{name:'厦门航空', color:'#0b3d91'}, SQ:{name:'新加坡航空', color:'#1a3a6b'},
+  MH:{name:'马来西亚航空', color:'#143f7a'}, AK:{name:'亚洲航空', color:'#e2231a'},
+  OD:{name:'峇迪航空', color:'#0f8a5f'}, CZ:{name:'中国南方航空', color:'#0060a9'},
+  SC:{name:'山东航空', color:'#1c6bb0'}, HU:{name:'海南航空', color:'#c8102e'}
+};
+const DATES = (function(){
+  const wd=['周日','周一','周二','周三','周四','周五','周六'], a=[];
+  for(let i=1;i<=21;i++){
+    const d=new Date(2027,1,i);
+    a.push({iso:'2027-02-'+String(i).padStart(2,'0'), d:i, wd:wd[d.getDay()],
+      fest:i===5?'除夕':i===6?'初一':i===7?'初二':''});
+  }
+  return a;
+})();
+
+const FLIGHTS = {
+  xmn_sin:[
+    {key:'MF851',al:'MF',no:'MF851',ac:'空客A321neo',dep:'09:25',arr:'14:00',plus:0,dur:'4小时35分',mins:275,stops:0,from:'XMN',to:'SIN',ft:'T3',tt:'T1',bag:'23kg',meal:'有餐食',punct:'准点率 77%',age:'机龄 3.1 年',cabin:'经济舱',base:1960,tax:380},
+    {key:'SQ869',al:'SQ',no:'SQ869',ac:'波音737 MAX 8',dep:'13:40',arr:'18:35',plus:0,dur:'4小时55分',mins:295,stops:0,from:'XMN',to:'SIN',ft:'T3',tt:'T1',bag:'30kg',meal:'有餐食',punct:'准点率 92%',age:'机龄 4.2 年',cabin:'经济舱',base:2680,tax:420},
+    {key:'MF885',al:'MF',no:'MF885',ac:'波音737-800',dep:'17:50',arr:'22:15',plus:0,dur:'4小时25分',mins:265,stops:0,from:'XMN',to:'SIN',ft:'T3',tt:'T1',bag:'23kg',meal:'有餐食',punct:'准点率 80%',age:'机龄 8.6 年',cabin:'经济舱',base:2050,tax:380},
+    {key:'MF8675',al:'MF',no:'MF8675',ac:'波音737-800',dep:'21:30',arr:'02:00',plus:1,dur:'4小时30分',mins:270,stops:0,from:'XMN',to:'SIN',ft:'T3',tt:'T1',bag:'23kg',meal:'有餐食',punct:'准点率 85%',age:'机龄 6.4 年',cabin:'经济舱',base:1680,tax:360},
+    {key:'MH391',al:'MH',no:'MH391 / MH609',ac:'波音737-800',dep:'15:10',arr:'00:30',plus:1,dur:'9小时20分',mins:560,stops:1,from:'XMN',to:'SIN',ft:'T3',tt:'T2',bag:'20kg',meal:'有餐食',punct:'准点率 84%',age:'',cabin:'经济舱',base:1780,tax:460,
+      segs:[{al:'MH',no:'MH391',dep:'15:10',arr:'20:05',plus:0,dur:'4小时55分',from:'XMN',to:'KUL',ft:'T3',tt:'T1',ac:'波音737-800'},
+            {al:'MH',no:'MH609',dep:'23:20',arr:'00:30',plus:1,dur:'1小时10分',from:'KUL',to:'SIN',ft:'T1',tt:'T2',ac:'波音737-800'}],
+      wait:'吉隆坡中转 3小时15分 · 同一航司，行李可直挂'},
+    {key:'MF857',al:'MF',no:'MF857 / AK701',ac:'波音737-800 + 空客A320',dep:'21:00',arr:'07:15',plus:1,dur:'10小时15分',mins:615,stops:1,from:'XMN',to:'SIN',ft:'T3',tt:'T4',bag:'20kg',meal:'第一程有餐食',punct:'准点率 73%',age:'',cabin:'经济舱',base:1490,tax:430,
+      segs:[{al:'MF',no:'MF857',dep:'21:00',arr:'01:30',plus:1,dur:'4小时30分',from:'XMN',to:'KUL',ft:'T3',tt:'T1',ac:'波音737-800'},
+            {al:'AK',no:'AK701',dep:'06:05',arr:'07:15',plus:0,dur:'1小时10分',from:'KUL',to:'SIN',ft:'T2',tt:'T4',ac:'空客A320'}],
+      wait:'吉隆坡中转 4小时35分 · 需提取行李、换乘至 T2 重新值机'},
+    {key:'SC2151',al:'SC',no:'SC2151 / AK701',ac:'波音737-800 + 空客A320',dep:'20:20',arr:'07:15',plus:1,dur:'10小时55分',mins:655,stops:1,from:'XMN',to:'SIN',ft:'T3',tt:'T4',bag:'20kg',meal:'第一程有餐食',punct:'准点率 71%',age:'',cabin:'经济舱',base:1385,tax:430,
+      segs:[{al:'SC',no:'SC2151',dep:'20:20',arr:'01:00',plus:1,dur:'4小时40分',from:'XMN',to:'KUL',ft:'T3',tt:'T2',ac:'波音737-800'},
+            {al:'AK',no:'AK701',dep:'06:05',arr:'07:15',plus:0,dur:'1小时10分',from:'KUL',to:'SIN',ft:'T2',tt:'T4',ac:'空客A320'}],
+      wait:'吉隆坡中转 5小时05分 · 需提取行李重新值机'}
+  ],
+  kul_xmn:[
+    {key:'MF824',al:'MF',no:'MF824',ac:'波音737-800',dep:'08:00',arr:'12:30',plus:0,dur:'4小时30分',mins:270,stops:0,from:'KUL',to:'XMN',ft:'T1',tt:'T3',bag:'23kg',meal:'有餐食',punct:'准点率 88%',age:'机龄 5.9 年',cabin:'经济舱',base:1680,tax:300},
+    {key:'MH390',al:'MH',no:'MH390',ac:'波音737-800',dep:'09:25',arr:'13:50',plus:0,dur:'4小时25分',mins:265,stops:0,from:'KUL',to:'XMN',ft:'T1',tt:'T3',bag:'20kg',meal:'有餐食',punct:'准点率 85%',age:'机龄 7.2 年',cabin:'经济舱',base:1750,tax:320},
+    {key:'MF848',al:'MF',no:'MF848',ac:'波音737-800',dep:'13:50',arr:'17:55',plus:0,dur:'4小时05分',mins:245,stops:0,from:'KUL',to:'XMN',ft:'T1',tt:'T3',bag:'23kg',meal:'有餐食',punct:'准点率 82%',age:'机龄 6.8 年',cabin:'经济舱',base:1820,tax:300},
+    {key:'OD678',al:'OD',no:'OD678',ac:'波音737-800',dep:'18:00',arr:'22:30',plus:0,dur:'4小时30分',mins:270,stops:0,from:'KUL',to:'XMN',ft:'T1',tt:'T3',bag:'20kg',meal:'有餐食（可另购）',punct:'准点率 78%',age:'机龄 4.5 年',cabin:'经济舱',base:1280,tax:280},
+    {key:'CZ8012',al:'CZ',no:'CZ8012 / CZ3741',ac:'空客A320 + 波音737-800',dep:'16:55',arr:'13:25',plus:2,dur:'20小时30分',mins:1230,stops:1,from:'KUL',to:'XMN',ft:'T1',tt:'T3',bag:'23kg',meal:'两程均有餐食',punct:'准点率 79%',age:'',cabin:'经济舱',base:1090,tax:380,
+      segs:[{al:'CZ',no:'CZ8012',dep:'16:55',arr:'21:05',plus:0,dur:'4小时10分',from:'KUL',to:'CAN',ft:'T1',tt:'T2',ac:'空客A320'},
+            {al:'CZ',no:'CZ3741',dep:'12:05',arr:'13:25',plus:1,dur:'1小时20分',from:'CAN',to:'XMN',ft:'T2',tt:'T3',ac:'波音737-800'}],
+      wait:'广州中转 15小时00分 · 次日中午续程，需在机场等候'},
+    {key:'HU756',al:'HU',no:'HU756 / HU7047',ac:'波音737-800',dep:'21:15',arr:'08:45',plus:1,dur:'11小时30分',mins:690,stops:1,from:'KUL',to:'XMN',ft:'T1',tt:'T4',bag:'23kg',meal:'有餐食',punct:'准点率 76%',age:'',cabin:'经济舱',base:1480,tax:330,
+      segs:[{al:'HU',no:'HU756',dep:'21:15',arr:'00:50',plus:1,dur:'3小时35分',from:'KUL',to:'HAK',ft:'T1',tt:'T2',ac:'波音737-800'},
+            {al:'HU',no:'HU7047',dep:'06:55',arr:'08:45',plus:0,dur:'1小时50分',from:'HAK',to:'XMN',ft:'T2',tt:'T4',ac:'波音737-800'}],
+      wait:'海口中转 6小时05分 · 同一航司，行李可直挂'}
+  ]
+};
+const ROUTE_META = {xmn_sin:{from:'XMN',to:'SIN'}, kul_xmn:{from:'KUL',to:'XMN'}};
+
+/* 出境 / 入境提示（按航线区分） */
+const TIPS = {
+  xmn_sin:{
+    bar:'中国公民持普通护照赴新加坡免签停留不超过 30 天，抵达前 3 天内须填写 SG Arrival Card（免费）',
+    items:[
+      {t:'值机截止', d:'国际航班建议提前 3 小时到达厦门高崎机场 T3（柜台 F 区），起飞前 60 分钟停止办理值机与托运'},
+      {t:'护照要求', d:'护照有效期需在回程后 6 个月以上，并留有空白签证页；请随身携带，勿放入托运行李'},
+      {t:'新加坡入境', d:'免签停留不超过 30 天；抵达前 3 天内通过 ICA 官网或 MyICA App 免费填写 SG Arrival Card'},
+      {t:'海关规定', d:'新加坡禁止携带电子烟、口香糖、肉制品入境；携带现金超 2 万新币需申报'},
+      {t:'中转提醒', d:'吉隆坡中转需注意 T1 与 T2 之间的航站楼转换，跨航司行程须提取行李并重新办理值机', onlyStop:true}
+    ]
+  },
+  kul_xmn:{
+    bar:'马来西亚对中国公民免签停留不超过 30 天，抵马前 3 天内须填写 MDAC 电子入境卡（免费）',
+    items:[
+      {t:'值机截止', d:'吉隆坡国际机场建议提前 3 小时到达，起飞前 60 分钟停止办理值机与托运'},
+      {t:'护照要求', d:'护照有效期需 6 个月以上；在马期间须随身携带护照，以备移民官员查验'},
+      {t:'马来西亚出境', d:'离境前请确认 MDAC 电子入境卡已提交，KUL 可走自助通关闸门（AUTOGATE）'},
+      {t:'中国入境', d:'回国可走自助通道；携带超 5000 美元现金、烟酒超量或需申报物品，请走红色通道'},
+      {t:'中转提醒', d:'广州、海口过夜中转需重新安检，随身行李中的液体、充电宝请按规定携带', onlyStop:true}
+    ]
+  }
+};
+function tipsCard(stops, rk){
+  const key = rk || S.route;
+  const list = TIPS[key].items.filter(i=>!i.onlyStop || stops);
+  return '<div class="card"><h3>出境提示<small>政策以官方最新公告为准</small></h3><div class="tlist">'
+    + list.map(i=>'<div class="tp2"><b>'+i.t+'</b><span>'+i.d+'</span></div>').join('')
+    + '</div><div class="hint">以上信息整理自移民局与使领馆公开公告，仅供出行参考，具体以官方最新规定为准。</div></div>';
+}
+function etipBar(){
+  return '<div class="etip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6l7-3z" stroke-linejoin="round"/><path d="M12 8v4M12 15.2v.1" stroke-linecap="round"/></svg>'
+    + '<div>'+TIPS[S.route].bar+'</div></div>';
+}
+
+/* ================= 工具 ================= */
+const $ = s=>document.querySelector(s);
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+const money = n=>n.toLocaleString('zh-CN');
+const pad = n=>String(n).padStart(2,'0');
+const esc = s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 证件号脱敏：护照 E******X，身份证 前3******后4 */
+function maskCert(type, no){
+  no = String(no||'').replace(/\s/g,'');
+  if(!no) return '—';
+  if(type==='身份证'){
+    if(no.length<=7) return no[0] + '******' + no[no.length-1];
+    return no.slice(0,3) + '*'.repeat(no.length-7) + no.slice(-4);
+  }
+  if(no.length<=2) return no + '******';
+  return no[0] + '******' + no[no.length-1];
+}
+
+function peakFactor(iso){
+  const d = parseInt(iso.slice(-2),10);
+  if(d>=3&&d<=4) return 1.33;
+  if(d>=5&&d<=7) return 1.46;
+  if(d>=8&&d<=9) return 1.30;
+  if(d>=10&&d<=13) return 1.18;
+  if(d<=2) return 1.12;
+  if(d<=16) return 1.05;
+  return .96;
+}
+function priceOf(f,iso){
+  const j = ((hash(f.key+iso)%11)-5)/100;
+  const total = Math.round(f.base*peakFactor(iso)*(1+j)/10)*10;
+  return {total, face:total-f.tax, tax:f.tax};
+}
+function seatsOf(f,iso){
+  const n = hash(f.key+iso)%6;
+  return n===0?2:n===1?3:n===2?4:0;
+}
+
+/* 预设信息（本地保存） */
+const PROFILE_KEY = 'ct_profile';
+function getProfile(){
+  try{ return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null') || {}; }catch(e){ return {}; }
+}
+function setProfile(p){ localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
+
+/* ================= 状态 ================= */
+const S = {
+  view:'home', route:'xmn_sin', date:DATES[0].iso, filter:'all', sort:'price',
+  flight:null, price:null, payMethod:'wx', agree:true,
+  pax:{}, contact:{}, order:null,
+  orders: JSON.parse(localStorage.getItem('ct_orders')||'[]')
+};
+let timer = null;
+
+/* ================= 组件 ================= */
+function logo(al){
+  const a = AIRLINE[al]||{color:'#64748b'};
+  return '<i class="lg" style="background:'+a.color+'">'+al+'</i>';
+}
+function qrcode(seed){
+  const n=25; let s=seed%2147483647;
+  const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff};
+  const out=[];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    let on;
+    const inF=(x<8&&y<8)||(x>n-8&&y<8)||(x<8&&y>n-8);
+    if(inF){
+      const ox=x>n-8?n-7:0, oy=y>n-8?n-7:0, lx=x-ox, ly=y-oy;
+      on = lx===0||lx===6||ly===0||ly===6||(lx>=2&&lx<=4&&ly>=2&&ly<=4);
+    } else on = rnd()>.52;
+    out.push('<div class="'+(on?'c':'')+'"></div>');
+  }
+  return '<div class="qr" style="grid-template-columns:repeat(25,1fr);grid-template-rows:repeat(25,1fr)">'+out.join('')+'</div>';
+}
+
+/* ================= 首页 ================= */
+function calStrip(){
+  const list = FLIGHTS[S.route];
+  return DATES.map(d=>{
+    let min=Infinity; list.forEach(f=>{min=Math.min(min,priceOf(f,d.iso).total)});
+    return '<div class="dc'+(d.iso===S.date?' on':'')+(d.fest?' fest':'')+'" data-date="'+d.iso+'">'
+      + '<span>'+(d.fest||d.wd)+'</span><b>2/'+d.d+'</b><em>¥'+money(min)+'</em></div>';
+  }).join('');
+}
+function fc(f){
+  const p=priceOf(f,S.date), left=seatsOf(f,S.date);
+  const cp=CITY[f.from], ct=CITY[f.to];
+  const badge = left&&left<=4 ? '<span class="badge o">仅剩'+left+'张</span>'
+              : (f.stops?'<span class="badge">中转1次</span>':'<span class="badge">直飞</span>');
+  return '<div class="fc" data-key="'+f.key+'">'
+   + '<div class="fch">'+logo(f.al)+'<span class="nm">'+AIRLINE[f.al].name+'</span><span class="no">'+f.no+'</span><span class="no">'+f.ac+'</span>'+badge+'</div>'
+   + '<div class="fbody">'
+   +   '<div class="tt"><b>'+f.dep+'</b><i>'+cp.city+cp.short+' '+f.ft+'</i></div>'
+   +   '<div class="mm"><span>'+f.dur+'</span><div class="ln"></div><em>'+(f.stops?'经'+CITY[f.segs[0].to].city+' 中转':'直飞')+'</em></div>'
+   +   '<div class="tt r"><b>'+f.arr+(f.plus?'<sup>+'+f.plus+'</sup>':'')+'</b><i>'+ct.city+ct.short+' '+f.tt+'</i></div>'
+   + '</div>'
+   + '<div class="fbot">'
+   +   '<div class="tags"><span><b>行李</b> 免费托运 '+f.bag+' · 含餐</span><span>退票 ¥300 起 · 改期 ¥200 起</span></div>'
+   +   '<div class="pbox"><div class="p"><u>¥</u>'+money(p.total)+'<s>起</s></div><div class="tx">含税价</div></div>'
+   +   '<button class="buy" data-buy="'+f.key+'">预订</button>'
+   + '</div></div>';
+}
+function renderHome(){
+  const r = ROUTE_META[S.route];
+  let list = FLIGHTS[S.route].slice();
+  if(S.filter==='direct') list=list.filter(f=>!f.stops);
+  if(S.filter==='stop') list=list.filter(f=>f.stops);
+  if(S.sort==='price') list.sort((a,b)=>priceOf(a,S.date).total-priceOf(b,S.date).total);
+  else list.sort((a,b)=>a.dep.localeCompare(b.dep));
+  const cur = DATES.find(d=>d.iso===S.date);
+
+  return ''
+  + '<div class="topbar"><span class="ttl">机票</span><span class="sp"></span>'
+  +   '<button class="lnk" data-goto="orders">我的订单</button>'
+  +   '<button class="ico" data-goto="settings" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 008 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H2a2 2 0 110-4h.1A1.6 1.6 0 004.6 8a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V2a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H22a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>'
+  + '</div>'
+  + '<div class="hero">'
+  +   '<div class="scard">'
+  +     '<div class="cities">'
+  +       '<div class="city"><small>出发城市</small><b>'+CITY[r.from].city+'<em>'+r.from+'</em></b></div>'
+  +       '<button class="swap" data-swap="1" aria-label="切换航线" title="切换航线"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h13l-3-3M17 16H4l3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+  +       '<div class="city r"><small>到达城市</small><b>'+CITY[r.to].city+'<em>'+r.to+'</em></b></div>'
+  +     '</div>'
+  +     '<div class="sline">'
+  +       '<div class="scell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18" stroke-linecap="round"/></svg><b>2月'+cur.d+'日</b><em>'+cur.wd+'</em></div>'
+  +       '<div class="scell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M4.6 20c0-3.6 3.3-6 7.4-6s7.4 2.4 7.4 6" stroke-linecap="round"/></svg><b>1成人</b><em>经济舱</em></div>'
+  +     '</div>'
+  +     '<button class="sbtn" id="doSearch">搜索</button>'
+  +   '</div>'
+  + '</div>'
+  + etipBar()
+  + '<div class="calwrap">'
+  +   '<div class="calhd"><b>低价日历</b><span>2027年2月 · 21个日期可选</span></div>'
+  +   '<div class="cal" id="cal">'+calStrip()+'</div>'
+  + '</div>'
+  + '<div class="fbar">'
+  +   '<button class="fb '+(S.filter==='all'?'on':'')+'" data-filter="all">全部</button>'
+  +   '<button class="fb '+(S.filter==='direct'?'on':'')+'" data-filter="direct">直飞</button>'
+  +   '<button class="fb '+(S.filter==='stop'?'on':'')+'" data-filter="stop">中转</button>'
+  +   '<button class="fb '+(S.sort==='price'?'on':'')+'" data-sort="price">价格最低</button>'
+  +   '<button class="fb '+(S.sort==='time'?'on':'')+'" data-sort="time">起飞时间</button>'
+  + '</div>'
+  + '<div class="sql"><span>共 <b>'+list.length+'</b> 个航班 · 2月'+cur.d+'日 '+cur.wd+'</span><span>均为含税价</span></div>'
+  + '<div class="list">'+(list.length?list.map(fc).join(''):'<div class="empty">当天没有符合条件的航班</div>')+'</div>'
+  + '<div class="foot">客服热线 400-868-2027（08:00–23:00）</div>';
+}
+
+/* ================= 详情 ================= */
+function renderDetail(){
+  const f=S.flight, iso=S.date, p=S.price, d=DATES.find(x=>x.iso===iso);
+  const cp=CITY[f.from], ct=CITY[f.to];
+  let tl='';
+  if(!f.segs){
+    tl='<div class="tl">'
+      +'<div class="ti"><div class="tr"><b>'+f.dep+'</b><span>'+cp.city+cp.short+' '+f.ft+'</span></div><div class="ts">'+f.no+' · '+f.ac+' · '+cp.airport+'</div></div>'
+      +'<div class="ti end"><div class="tr"><b>'+f.arr+(f.plus?'<sup>+'+f.plus+'</sup>':'')+'</b><span>'+ct.city+ct.short+' '+f.tt+'</span></div><div class="ts">'+(f.plus?'次日抵达 · ':'当日抵达 · ')+ct.airport+' · 行李直挂</div></div>'
+      +'</div>';
+  }else{
+    tl='<div class="tl">';
+    f.segs.forEach((s,i)=>{
+      const a=CITY[s.from], b=CITY[s.to];
+      tl+='<div class="ti"><div class="tr"><b>'+s.dep+'</b><span>'+a.city+a.short+' '+s.ft+'</span><em>'+s.no+'</em></div>'
+        +'<div class="ts">'+AIRLINE[s.al].name+' · '+s.ac+' · 飞行 '+s.dur+'</div></div>';
+      tl+='<div class="ti'+(i===f.segs.length-1?' end':'')+'"><div class="tr"><b>'+s.arr+(s.plus?'<sup>+'+s.plus+'</sup>':'')+'</b><span>'+b.city+b.short+' '+s.tt+'</span><em>'+s.no+'</em></div>'
+        +'<div class="ts">'+(s.plus?'次日抵达':'当日抵达')+' · '+b.airport+'</div></div>';
+      if(i<f.segs.length-1) tl+='<div class="wait">'+f.wait+'</div>';
+    });
+    tl+='</div>';
+  }
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>航班详情</button><span class="sp"></span></div>'
+  +'<div class="pb">'
+  +  '<div class="card"><h3>'+cp.city+' → '+ct.city+'<small>2月'+d.d+'日 '+d.wd+'</small></h3>'+tl
+  +   '<div class="pinfo"><span>机型 '+f.ac+'</span>'+(f.age?'<span>'+f.age+'</span>':'')+'<span>'+f.punct+'</span></div></div>'
+  +  '<div class="card"><h3>舱位与行李</h3>'
+  +   '<div class="kv"><span>舱位</span><b>'+f.cabin+'（标准经济舱）</b></div>'
+  +   '<div class="kv"><span>免费托运行李</span><b>'+f.bag+'</b></div>'
+  +   '<div class="kv"><span>手提行李</span><b>1件 · 不超过5kg</b></div>'
+  +   '<div class="kv"><span>餐食</span><b>'+f.meal+'</b></div>'
+  +   '<div class="kv"><span>选座</span><b>出票后可在线选座</b></div></div>'
+  +  tipsCard(f.stops, f.from==='XMN'?'xmn_sin':'kul_xmn')
+  +  '<div class="card"><h3>退改签规则</h3>'
+  +   '<div class="kv"><span>起飞前7天以上</span><b>退票 ¥300 / 改期免费1次</b></div>'
+  +   '<div class="kv"><span>起飞前48小时–7天</span><b>退票 ¥500 / 改期 ¥200</b></div>'
+  +   '<div class="kv"><span>起飞前48小时内</span><b>仅退税费 / 改期 ¥400</b></div>'
+  +   '<div class="kv"><span>误机</span><b>按自愿退票处理</b></div>'
+  +   '<div class="notice">国际航班请于起飞前3小时到达机场办理值机，护照有效期需在回程后6个月以上。</div></div>'
+  +  '<div class="card"><h3>费用明细</h3>'
+  +   '<div class="fee"><span>票面价</span><b>¥'+money(p.face)+'</b></div>'
+  +   '<div class="fee"><span>税费（机建+燃油）</span><b>¥'+money(p.tax)+'</b></div>'
+  +   '<div class="fee total"><span>合计</span><b>¥'+money(p.total)+'</b></div></div>'
+  +'</div>'
+  +'<div class="bottom"><div class="amt"><b><u>¥</u>'+money(p.total)+'</b><span>1位成人 · 含税总价</span></div>'
+  +  '<button class="btn" id="toBook">预订</button></div>';
+}
+
+/* ================= 填写乘机人 ================= */
+function renderBook(){
+  const f=S.flight, p=S.price, iso=S.date, d=DATES.find(x=>x.iso===iso);
+  const cp=CITY[f.from], ct=CITY[f.to];
+  const prof=getProfile();
+  const px=S.pax||{};
+  const certType = px.certType || prof.certType || '护照';
+  const isId = certType==='身份证';
+  const quick = (prof.certNo||prof.surname) ? '<div class="card"><h3>常用乘机人</h3>'
+    + '<div class="pick"><div class="av">'+((prof.cname||prof.surname||'乘').slice(0,1))+'</div>'
+    + '<div class="inf"><b>'+esc(prof.cname||((prof.surname||'')+' '+(prof.given||'')).trim())+'</b>'
+    + '<span>'+(prof.certType||'护照')+' '+maskCert(prof.certType||'护照',prof.certNo)+(prof.phone?' · '+maskPhone(prof.phone):'')+'</span></div>'
+    + '<button class="use" id="useProfile">使用</button></div></div>' : '';
+  const profTip = (prof.certNo) ? '' : '<div class="notice">还没存过预设信息？点右上角「设置」先把常用乘机人存好，下次下单可直接带入。</div>';
+
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>订单填写</button><span class="sp"></span>'
+  +  '<button class="lnk" data-goto="settings">设置</button></div>'
+  +'<div class="pb">'
+  +  '<div class="card"><h3>'+cp.city+' → '+ct.city+'<small>2月'+d.d+'日 '+f.dep+' · '+f.no+'</small></h3>'
+  +   '<div class="kv"><span>起飞</span><b>2月'+d.d+'日 '+f.dep+' · '+cp.city+cp.short+' '+f.ft+'</b></div>'
+  +   '<div class="kv"><span>到达</span><b>'+f.arr+(f.plus?'（+'+f.plus+'天）':'')+' · '+ct.city+ct.short+' '+f.tt+'</b></div>'
+  +   '<div class="kv"><span>舱位</span><b>'+f.cabin+' · 剩余 9 座</b></div></div>'
+  +  quick
+  +  '<div class="card onecol"><h3>乘机人<small>1位成人</small></h3>'
+  +   '<div class="field"><label>证件类型</label><select id="p_certType"><option'+(certType==='护照'?' selected':'')+'>护照</option><option'+(isId?' selected':'')+'>身份证</option></select></div>'
+  +   '<div class="field"><label>姓（拼音）</label><input id="p_surname" placeholder="如 ZHANG" autocomplete="off" value="'+esc(px.surname)+'"></div>'
+  +   '<div class="field"><label>名（拼音）</label><input id="p_given" placeholder="如 SAN，两字名连写" autocomplete="off" value="'+esc(px.given)+'"></div>'
+  +   '<div class="field"><label>中文姓名</label><input id="p_cname" placeholder="选填" autocomplete="off" value="'+esc(px.cname)+'"></div>'
+  +   '<div class="field"><label>'+(isId?'身份证号':'护照号码')+'</label><input id="p_certNo" placeholder="'+(isId?'18位身份证号':'如 E12345678')+'" autocomplete="off" value="'+esc(px.certNo)+'"></div>'
+  +   '<div class="field"><label>'+(isId?'证件有效期':'护照有效期')+'</label><input id="p_exp" type="date" value="'+esc(px.exp||'2032-01-01')+'"></div>'
+  +   '<div class="field"><label>出生日期</label><input id="p_dob" type="date" value="'+esc(px.dob)+'"></div>'
+  +   '<div class="field"><label>性别</label><select id="p_sex"><option'+(px.sex==='女'?'':' selected')+'>男</option><option'+(px.sex==='女'?' selected':'')+'>女</option></select></div>'
+  +   '<div class="field"><label>国籍</label><select id="p_nat"><option>中国</option><option>新加坡</option><option>马来西亚</option></select></div>'
+  +   '<div class="hint">姓名须与证件完全一致；国际航班建议使用护照登机，护照有效期需在回程后6个月以上。</div></div>'
+  +  '<div class="card onecol"><h3>联系人<small>接收出票通知</small></h3>'
+  +   '<div class="field"><label>手机号</label><input id="c_phone" inputmode="numeric" maxlength="11" placeholder="11位手机号" value="'+esc(S.contact.phone||prof.phone||'')+'"></div>'
+  +   '<div class="field"><label>电子邮箱</label><input id="c_mail" inputmode="email" placeholder="接收电子行程单" value="'+esc(S.contact.mail||prof.mail||'')+'"></div></div>'
+  +  '<div class="agree" id="agreeRow"><div class="bx'+(S.agree?' on':'')+'"></div><div>我已阅读并同意《旅客、行李运输总条件》《隐私政策》，并确认以上信息真实有效。</div></div>'
+  +  profTip
+  +'</div>'
+  +'<div class="bottom"><div class="amt"><b><u>¥</u>'+money(p.total)+'</b><span>含税总价 · 1位乘客</span></div>'
+  +  '<button class="btn" id="toPay">去支付</button></div>';
+}
+
+const maskPhone = v => v && v.length>=7 ? v.slice(0,3)+'****'+v.slice(-4) : (v||'');
+
+/* ================= 支付 ================= */
+function renderPay(){
+  const p=S.price, f=S.flight;
+  const pms=[{k:'wx',c:'wx',n:'微信支付',s:'推荐使用，实时到账'},{k:'ali',c:'ali',n:'支付宝',s:'花呗可分期'},{k:'up',c:'up',n:'银行卡',s:'支持银联/VISA/Mastercard'}];
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>收银台</button><span class="sp"></span></div>'
+  +'<div class="pb">'
+  +  '<div class="cd">请在 <b id="cd">14:58</b> 内完成支付，超时订单自动取消</div>'
+  +  '<div class="card"><h3>应付金额</h3><div class="big">¥'+money(p.total)+'</div>'
+  +   '<div class="hint">票面 ¥'+money(p.face)+' + 税费 ¥'+money(p.tax)+'，已含民航发展基金与燃油附加费</div></div>'
+  +  '<div class="card"><h3>支付方式</h3>'
+  +   pms.map(m=>'<div class="pm '+(S.payMethod===m.k?'on':'')+'" data-pm="'+m.k+'"><div class="ic '+m.c+'">'+(m.k==='wx'?'微':m.k==='ali'?'支':'卡')+'</div><div class="tx">'+m.n+'<span>'+m.s+'</span></div><div class="rd"></div></div>').join('')
+  +  '</div>'
+  +  '<div class="card"><h3>订单信息</h3>'
+  +   '<div class="kv"><span>乘机人</span><b>'+esc((S.pax.surname||'')+' '+(S.pax.given||'')).toUpperCase()+'</b></div>'
+  +   '<div class="kv"><span>'+(S.pax.certType||'护照')+'</span><b>'+maskCert(S.pax.certType,S.pax.certNo)+'</b></div>'
+  +   '<div class="kv"><span>行程</span><b>2月'+parseInt(S.date.slice(-2),10)+'日 '+CITY[f.from].city+' → '+CITY[f.to].city+'</b></div>'
+  +   '<div class="kv"><span>航班</span><b>'+f.no+' · '+f.dep+' 起飞</b></div></div>'
+  +'</div>'
+  +'<div class="bottom"><div class="amt"><b><u>¥</u>'+money(p.total)+'</b><span>实际支付</span></div>'
+  +  '<button class="btn" id="doPay">立即支付</button></div>';
+}
+
+/* ================= 订单 ================= */
+function renderOrder(){
+  const o=S.order;
+  if(!o) return '<div class="empty">订单不存在</div>';
+  const f=o.flight, d=DATES.find(x=>x.iso===o.date)||{d:parseInt(o.date.slice(-2),10),wd:''};
+  const cp=CITY[f.from], ct=CITY[f.to];
+  const segs = f.segs || [{al:f.al,no:f.no,dep:f.dep,arr:f.arr,plus:f.plus,dur:f.dur,from:f.from,to:f.to,ft:f.ft,tt:f.tt,ac:f.ac}];
+  let tl='<div class="tl">';
+  segs.forEach((s,i)=>{
+    const a=CITY[s.from], b=CITY[s.to];
+    tl+='<div class="ti"><div class="tr"><b>'+s.dep+'</b><span>'+a.city+a.short+' '+s.ft+'</span><em>'+s.no+'</em></div>'
+      +'<div class="ts">'+AIRLINE[s.al].name+' · '+s.ac+' · 飞行 '+s.dur+'</div></div>';
+    tl+='<div class="ti'+(i===segs.length-1?' end':'')+'"><div class="tr"><b>'+s.arr+(s.plus?'<sup>+'+s.plus+'</sup>':'')+'</b><span>'+b.city+b.short+' '+s.tt+'</span></div>'
+      +'<div class="ts">'+(s.plus?'次日抵达':'当日抵达')+'</div></div>';
+    if(i<segs.length-1) tl+='<div class="wait">'+f.wait+'</div>';
+  });
+  tl+='</div>';
+
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>订单详情</button><span class="sp"></span><button class="lnk" data-goto="orders">我的订单</button></div>'
+  +'<div class="pb">'
+  +  '<div class="card"><div class="succ"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+  +   '<h2>支付成功</h2><p>已出票，行程单已发送至 '+(o.contact.mail||'您的邮箱')+'</p></div>'
+  +   '<div class="kv" style="border-top:1px solid #f3f5f9;padding-top:11px"><span>订单号</span><b>'+o.no+'</b></div>'
+  +   '<div class="kv"><span>下单时间</span><b>'+o.created+'</b></div>'
+  +   '<div class="kv"><span>订单状态</span><b class="g">已出票</b></div></div>'
+  +  tipsCard(f.stops, f.from==='XMN'?'xmn_sin':'kul_xmn')
+  +  '<div class="card"><h3>'+cp.city+' → '+ct.city+'<small>'+o.date.replace(/-/g,'.')+' '+d.wd+' · '+f.no+'</small></h3>'+tl+'</div>'
+  +  '<div class="card"><h3>乘机人</h3>'
+  +   '<div class="kv"><span>姓名</span><b>'+esc(o.pax.surname.toUpperCase())+' / '+esc(o.pax.given.toUpperCase())+'</b></div>'
+  +   '<div class="kv"><span>证件类型</span><b>'+o.pax.certType+'</b></div>'
+  +   '<div class="kv"><span>证件号码</span><b>'+maskCert(o.pax.certType,o.pax.certNo)+'</b></div>'
+  +   '<div class="kv"><span>出生日期</span><b>'+(o.pax.dob||'—')+'</b></div>'
+  +   '<div class="kv"><span>手机号</span><b>'+maskPhone(o.contact.phone||'')+'</b></div>'
+  +   '<div class="kv"><span>电子客票号</span><b class="etk">'+o.eticket+'</b></div>'
+  +   '<div class="qrwrap">'+qrcode(hash(o.no))+'<div class="tx"><b>值机二维码</b>请于起飞前3小时到达机场，凭证件原件办理值机与托运。'+cp.city+cp.short+' '+f.ft+(f.from==='XMN'?' 值机柜台 F 区。':'。')+'</div></div></div>'
+  +  '<div class="card"><h3>费用明细</h3>'
+  +   '<div class="fee"><span>票面价</span><b>¥'+money(o.price.face)+'</b></div>'
+  +   '<div class="fee"><span>税费</span><b>¥'+money(o.price.tax)+'</b></div>'
+  +   '<div class="fee"><span>'+o.payName+'</span><b>已支付</b></div>'
+  +   '<div class="fee total"><span>实付金额</span><b>¥'+money(o.price.total)+'</b></div></div>'
+  +  '<div class="notice">温馨提示：国际航班建议提前3小时抵达机场；请携带证件原件；如需发票，可在订单详情中申请电子行程单。</div>'
+  +  '<div style="display:flex;gap:10px;margin-top:12px">'
+  +   '<button class="btn" style="flex:1;height:44px;border-radius:10px;background:#eaf3ff;color:#0b74e5;font-weight:600;font-size:14px" data-back="home">返回首页</button>'
+  +   '<button class="btn" style="flex:1;height:44px;border-radius:10px;background:linear-gradient(90deg,#0b74e5,#2e93f7);color:#fff;font-weight:600;font-size:14px" data-goto="orders">查看订单</button>'
+  +  '</div>'
+  +  '<div class="delwrap"><button class="dellink" data-del2="'+o.no+'">删除此订单</button></div>'
+  +'</div>';
+}
+
+function renderOrders(){
+  const list=S.orders.slice().reverse();
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>我的订单</button><span class="sp"></span></div>'
+  +'<div class="pb">'
+  +(list.length?list.map(o=>{
+      const f=o.flight;
+      return '<div class="ocard" data-order="'+o.no+'"><div class="oh"><span>'+o.no+'</span><b>已出票</b></div>'
+      +'<div class="ob"><div class="r"><b>'+CITY[f.from].city+' → '+CITY[f.to].city+'</b>'
+      +'<span>'+o.date.replace(/-/g,'.')+' · '+f.no+' · '+f.dep+' 起飞</span>'
+      +'<span>乘机人 '+esc(o.pax.surname.toUpperCase())+' '+esc(o.pax.given.toUpperCase())+' · '+o.pax.certType+' '+maskCert(o.pax.certType,o.pax.certNo)+'</span></div>'
+      +'<div class="p">¥'+money(o.price.total)+'</div></div></div>';
+    }).join('')
+    :'<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg><div>暂无订单</div></div>')
+  +'</div>';
+}
+
+/* ================= 设置（预设信息） ================= */
+function renderSettings(){
+  const p=getProfile();
+  const isId=(p.certType==='身份证');
+  return ''
+  +'<div class="topbar"><button class="backb" data-back="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>设置</button><span class="sp"></span></div>'
+  +'<div class="pb">'
+  +  '<div class="card"><h3>常用乘机人<small>保存在本机</small></h3>'
+  +   '<div class="field"><label>证件类型</label><select id="s_certType"><option'+(isId?'':' selected')+'>护照</option><option'+(isId?' selected':'')+'>身份证</option></select></div>'
+  +   '<div class="field"><label>姓（拼音）</label><input id="s_surname" placeholder="如 ZHANG" value="'+esc(p.surname)+'"></div>'
+  +   '<div class="field"><label>名（拼音）</label><input id="s_given" placeholder="如 SAN" value="'+esc(p.given)+'"></div>'
+  +   '<div class="field"><label>中文姓名</label><input id="s_cname" placeholder="选填" value="'+esc(p.cname)+'"></div>'
+  +   '<div class="field"><label>'+(isId?'身份证号':'护照号码')+'</label><input id="s_certNo" placeholder="'+(isId?'18位身份证号':'如 E12345678')+'" value="'+esc(p.certNo)+'"></div>'
+  +   '<div class="field"><label>证件有效期</label><input id="s_exp" type="date" value="'+esc(p.exp||'2032-01-01')+'"></div>'
+  +   '<div class="field"><label>出生日期</label><input id="s_dob" type="date" value="'+esc(p.dob)+'"></div>'
+  +   '<div class="field"><label>性别</label><select id="s_sex"><option'+(p.sex==='女'?'':' selected')+'>男</option><option'+(p.sex==='女'?' selected':'')+'>女</option></select></div>'
+  +   '<div class="field"><label>手机号</label><input id="s_phone" inputmode="numeric" maxlength="11" placeholder="11位手机号" value="'+esc(p.phone)+'"></div>'
+  +   '<div class="field"><label>电子邮箱</label><input id="s_mail" inputmode="email" placeholder="接收行程单" value="'+esc(p.mail)+'"></div>'
+  +   '<button style="width:100%;height:44px;border-radius:10px;background:linear-gradient(90deg,#0b74e5,#2e93f7);color:#fff;font-size:15px;font-weight:600;margin-top:14px" id="saveProfile">保存预设信息</button>'
+  +   '<button style="width:100%;height:40px;border-radius:10px;background:#f4f6f9;color:#6b7280;font-size:13.5px;margin-top:9px" id="clearProfile">清空</button>'
+  +   '<div class="hint">预设信息只保存在当前手机/电脑的浏览器里，用于下单时自动填入。提交订单时证件号会脱敏显示。</div></div>'
+  +  '<div class="card"><h3>其他</h3>'
+  +   '<div class="kv"><span>客服热线</span><b>400-868-2027</b></div>'
+  +   '<div class="kv"><span>服务时间</span><b>08:00–23:00</b></div>'
+  +   '<div class="kv"><span>版本</span><b>v2.3.1</b></div></div>'
+  +'</div>';
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  const app=$('#app');
+  if(S.view==='home') app.innerHTML=renderHome();
+  else if(S.view==='detail') app.innerHTML=renderDetail();
+  else if(S.view==='book') app.innerHTML=renderBook();
+  else if(S.view==='pay') app.innerHTML=renderPay();
+  else if(S.view==='order') app.innerHTML=renderOrder();
+  else if(S.view==='orders') app.innerHTML=renderOrders();
+  else if(S.view==='settings') app.innerHTML=renderSettings();
+
+  if(S.view==='home'){
+    const cal=document.getElementById('cal');
+    const on=cal&&cal.querySelector('.dc.on');
+    if(cal&&on) cal.scrollLeft=Math.max(0,on.offsetLeft-cal.clientWidth/2+29);
+  }
+  window.scrollTo({top:0});
+  if(S.view==='pay') startCd(); else if(timer){clearInterval(timer);timer=null}
+  bind();
+}
+function startCd(){
+  if(timer) clearInterval(timer);
+  let left=15*60-2;
+  timer=setInterval(()=>{
+    left--; if(left<=0){clearInterval(timer);timer=null;return}
+    const e=document.getElementById('cd');
+    if(e) e.textContent=pad(Math.floor(left/60))+':'+pad(left%60);
+  },1000);
+}
+function toast(m){
+  const t=$('#toast'); t.textContent=m; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1700);
+}
+
+/* ================= 事件 ================= */
+function bind(){
+  const app=$('#app');
+
+  app.querySelectorAll('[data-goto]').forEach(el=>el.onclick=()=>{S.view=el.dataset.goto;render()});
+  app.querySelectorAll('[data-back]').forEach(el=>el.onclick=()=>{S.view=el.dataset.back;render()});
+  app.querySelectorAll('[data-date]').forEach(el=>el.onclick=()=>{S.date=el.dataset.date;render()});
+  app.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{S.filter=el.dataset.filter;render()});
+  app.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{S.sort=el.dataset.sort;render()});
+  app.querySelectorAll('[data-buy]').forEach(el=>el.onclick=e=>{e.stopPropagation();openDetail(el.dataset.buy)});
+  app.querySelectorAll('[data-key]').forEach(el=>el.onclick=()=>openDetail(el.dataset.key));
+
+  const s=document.getElementById('doSearch');
+  if(s) s.onclick=()=>{const c=document.getElementById('cal');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};
+
+  const sw=app.querySelector('[data-swap]');
+  if(sw) sw.onclick=()=>{
+    S.route = S.route==='xmn_sin' ? 'kul_xmn' : 'xmn_sin';
+    S.filter='all';
+    render();
+    const r=ROUTE_META[S.route];
+    toast('已切换：'+CITY[r.from].city+' → '+CITY[r.to].city);
+  };
+
+  const tb=document.getElementById('toBook');
+  if(tb) tb.onclick=()=>{S.view='book';S.pax={};S.contact={};render()};
+
+  const up=document.getElementById('useProfile');
+  if(up) up.onclick=()=>{
+    const p=getProfile();
+    S.pax={surname:p.surname||'',given:p.given||'',cname:p.cname||'',certType:p.certType||'护照',certNo:p.certNo||'',exp:p.exp||'2032-01-01',dob:p.dob||'',sex:p.sex||'男'};
+    S.contact={phone:p.phone||'',mail:p.mail||''};
+    render(); toast('已带入预设信息');
+  };
+
+  const ct=document.getElementById('p_certType');
+  if(ct) ct.onchange=()=>{
+    collectDraft(); S.pax.certType=ct.value; S.pax.certNo=''; render();
+  };
+
+  const ar=document.getElementById('agreeRow');
+  if(ar) ar.onclick=()=>{S.agree=!S.agree;ar.querySelector('.bx').classList.toggle('on',S.agree)};
+
+  const tp=document.getElementById('toPay');
+  if(tp) tp.onclick=()=>submitBook();
+
+  app.querySelectorAll('[data-pm]').forEach(el=>el.onclick=()=>{S.payMethod=el.dataset.pm;render()});
+  const dp=document.getElementById('doPay');
+  if(dp) dp.onclick=()=>finish();
+
+  app.querySelectorAll('[data-order]').forEach(el=>el.onclick=()=>{
+    const o=S.orders.find(x=>x.no===el.dataset.order);
+    if(o){S.order=o;S.view='order';render()}
+  });
+  app.querySelectorAll('[data-del]').forEach(el=>el.onclick=e=>{
+    e.stopPropagation();
+    askDelete(el.dataset.del);
+  });
+  app.querySelectorAll('[data-del2]').forEach(el=>el.onclick=e=>{
+    e.stopPropagation();
+    askDelete(el.dataset.del2);
+  });
+
+  const sp=document.getElementById('saveProfile');
+  if(sp) sp.onclick=()=>saveSettings();
+  const cp=document.getElementById('clearProfile');
+  if(cp) cp.onclick=()=>{localStorage.removeItem(PROFILE_KEY);toast('已清空预设信息');render()};
+
+  // 记住输入，避免切证件类型时丢内容
+  ['p_surname','p_given','p_cname','p_certNo','p_dob','p_exp','p_sex','c_phone','c_mail'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.oninput=collectDraft;
+    if(el&&el.tagName==='SELECT') el.onchange=collectDraft;
+  });
+}
+
+function collectDraft(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value:''};
+  S.pax={
+    surname:v('p_surname')||(S.pax.surname||''),
+    given:v('p_given')||(S.pax.given||''),
+    cname:v('p_cname'),
+    certType:v('p_certType')||S.pax.certType||'护照',
+    certNo:v('p_certNo')!==''?v('p_certNo'):(S.pax.certNo||''),
+    exp:v('p_exp'), dob:v('p_dob'), sex:v('p_sex')
+  };
+  S.contact={phone:v('c_phone'),mail:v('c_mail')};
+}
+
+function openDetail(k){
+  const f=FLIGHTS[S.route].find(x=>x.key===k);
+  if(!f) return;
+  S.flight=f; S.price=priceOf(f,S.date);
+  S.view='detail'; render();
+}
+
+function submitBook(){
+  collectDraft();
+  const p=S.pax, c=S.contact;
+  p.surname=(p.surname||'').trim().toUpperCase();
+  p.given=(p.given||'').trim().toUpperCase();
+  p.certNo=(p.certNo||'').replace(/\s/g,'').toUpperCase();
+  if(!p.surname) return toast('请填写姓（拼音）');
+  if(!p.given) return toast('请填写名（拼音）');
+  if(!/^[A-Z]{2,20}$/.test(p.surname)) return toast('姓请用拼音填写');
+  if(!/^[A-Z]{2,30}$/.test(p.given)) return toast('名请用拼音填写');
+  if(p.certType==='身份证'){
+    if(!/^\d{17}[\dX]$/.test(p.certNo)) return toast('请填写18位身份证号');
+  }else{
+    if(!/^[A-Z0-9]{6,12}$/.test(p.certNo)) return toast('请填写正确的护照号码');
+  }
+  if(!p.dob) return toast('请选择出生日期');
+  if(!/^1[3-9]\d{9}$/.test(c.phone||'')) return toast('请填写正确的手机号');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.mail||'')) return toast('请填写正确的邮箱');
+  if(!S.agree) return toast('请先阅读并同意服务条款');
+  S.view='pay'; render();
+}
+
+function askDelete(no){
+  const m=document.createElement('div');
+  m.className='mask';
+  m.innerHTML='<div class="dlg"><h4>删除订单 '+no+'</h4>'
+    +'<p>删除后该订单号、电子客票号与行程信息均不可恢复。</p>'
+    +'<div class="acts"><button data-x="0">取消</button><button data-x="1">确认删除</button></div></div>';
+  m.onclick=function(e){
+    const x=e.target.getAttribute('data-x');
+    if(x==='0'){ m.remove(); }
+    else if(x==='1'){
+      S.orders=S.orders.filter(o=>o.no!==no);
+      localStorage.setItem('ct_orders',JSON.stringify(S.orders));
+      const wasDetail = S.view==='order';
+      if(S.order&&S.order.no===no) S.order=null;
+      m.remove();
+      if(wasDetail) S.view='orders';
+      render(); toast('订单已删除');
+    } else if(e.target===m){ m.remove(); }
+  };
+  document.body.appendChild(m);
+}
+
+function makeNo(){
+  const n=new Date();
+  return 'CT'+n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate())+Math.floor(Math.random()*9000+1000);
+}
+function finish(){
+  const f=S.flight;
+  const codes={MF:'731',SQ:'618',MH:'232',AK:'807',OD:'816',CZ:'784',SC:'324',HU:'880'};
+  let digits=''; for(let i=0;i<10;i++) digits+=Math.floor(Math.random()*10);
+  const n=new Date();
+  const order={
+    no:makeNo(),
+    created:n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())+' '+pad(n.getHours())+':'+pad(n.getMinutes()),
+    date:S.date,
+    flight:{key:f.key,al:f.al,no:f.no,ac:f.ac,dep:f.dep,arr:f.arr,plus:f.plus,dur:f.dur,stops:f.stops,from:f.from,to:f.to,ft:f.ft,tt:f.tt,segs:f.segs,wait:f.wait,cabin:f.cabin},
+    price:S.price, pax:S.pax, contact:S.contact,
+    payName:{wx:'微信支付',ali:'支付宝',up:'银行卡'}[S.payMethod],
+    eticket:(codes[f.al]||'999')+'-'+digits.slice(0,4)+' '+digits.slice(4,10)
+  };
+  S.orders.push(order); localStorage.setItem('ct_orders',JSON.stringify(S.orders));
+  S.order=order; S.view='order';
+  if(timer){clearInterval(timer);timer=null}
+  render();
+}
+
+function saveSettings(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+  const p={certType:v('s_certType'),surname:v('s_surname').toUpperCase(),given:v('s_given').toUpperCase(),
+    cname:v('s_cname'),certNo:v('s_certNo').replace(/\s/g,'').toUpperCase(),exp:v('s_exp'),dob:v('s_dob'),
+    sex:v('s_sex'),phone:v('s_phone'),mail:v('s_mail')};
+  if(!p.surname||!/^[A-Z]{2,20}$/.test(p.surname)) return toast('姓请用拼音填写');
+  if(!p.given||!/^[A-Z]{2,30}$/.test(p.given)) return toast('名请用拼音填写');
+  if(p.certType==='身份证'){ if(!/^\d{17}[\dX]$/.test(p.certNo)) return toast('请填写18位身份证号'); }
+  else { if(!/^[A-Z0-9]{6,12}$/.test(p.certNo)) return toast('请填写正确的护照号码'); }
+  if(p.phone&&!/^1[3-9]\d{9}$/.test(p.phone)) return toast('手机号格式不对');
+  if(p.mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.mail)) return toast('邮箱格式不对');
+  setProfile(p); toast('预设信息已保存'); render();
+}
+
+render();
+</script>
+</body>
+</html>
