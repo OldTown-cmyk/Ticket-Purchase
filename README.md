@@ -5,8 +5,6 @@ A flight-booking interface that feels like a real OTA — built as one self-cont
 No framework, no build step, no backend. Open the file and the whole flow works:
 search, compare, pick a fare, fill in the passenger, pay, get a ticket.
 
-**[Live demo](https://4kt7e8qr6sugu.doubao.link/app/app_17kf014b6mn)**
-
 ---
 
 ## Highlights
